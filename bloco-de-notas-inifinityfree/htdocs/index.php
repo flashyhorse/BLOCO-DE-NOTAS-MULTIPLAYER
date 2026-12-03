@@ -1,25 +1,4 @@
 <?php
-/* =====================================================================
-   PORTA DE ENTRADA (front controller)
-   Todo acesso passa por aqui:  http://localhost:8000/?r=<rota>
-
-   Para iniciar o servidor (na pasta do projeto):
-        php -S localhost:8000 -t public
-
-   COMO ADICIONAR UMA PÁGINA NOVA (3 passos)
-     1) escreva a função ctrl_<controlador>_<acao>() em src/controladores/
-     2) crie a tela em src/visoes/ (se for uma página)
-     3) acrescente UMA linha na tabela $rotas abaixo
-   ===================================================================== */
-
-/*
- * Onde está o código (src/, config/, banco/)? Procura nesta ordem:
- *   1) ../src            -> layout do projeto (local, VPS)
- *   2) ../app/src        -> hospedagem: pasta "app" AO LADO de public_html
- *   3) ./app/src         -> hospedagem: pasta "app" DENTRO de public_html/htdocs
- *                           (protegida pelos .htaccess que acompanham o projeto)
- * Veja o README, seção "Publicar em hospedagem".
- */
 $bootstrap = null;
 foreach (['/../src', '/../app/src', '/app/src'] as $candidato) {
     if (is_file(__DIR__ . $candidato . '/nucleo/bootstrap.php')) {
@@ -33,16 +12,6 @@ if ($bootstrap === null) {
 }
 require $bootstrap;
 
-/*
- * TABELA DE ROTAS
- *   'rota'  => [método, controlador, ação, exige_login, perfil_exigido]
- *
- *   método          GET (mostrar página) ou POST (executar ação)
- *   controlador     arquivo em src/controladores/ (sem .php)
- *   ação            a função chamada é ctrl_<controlador>_<ação>
- *   exige_login     true = só usuário logado
- *   perfil_exigido  null = qualquer perfil, ou 'administrador'
- */
 $rotas = [
     // ---- Login e cadastro ----
     'entrar'                => ['GET',  'auth', 'entrar',            false, null],
