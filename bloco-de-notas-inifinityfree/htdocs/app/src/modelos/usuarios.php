@@ -1,22 +1,4 @@
 <?php
-/* =====================================================================
-   MODELO: USUÁRIOS  (RF-01, RF-02, RF-10, RN-01, RN-09, RN-10)
-   Aqui ficam as consultas e regras de usuário/login.
-   (Antigas procedures MySQL: sp_login_falho e sp_login_ok.)
-
-   PERFIS (só dois, sem distinção de cargo):
-     usuario        conta comum
-     administrador  gerencia contas (bloquear/desbloquear, mudar perfil)
-
-   COMO NASCE O PRIMEIRO ADMINISTRADOR?
-   A PRIMEIRA conta criada no sistema vira administradora sozinha
-   (usuario_criar sem perfil explícito). As demais nascem como 'usuario'
-   e o administrador promove quem precisar na tela Administração.
-
-   ADAPTAR: novo perfil -> acrescente na constante PERFIS abaixo, em
-   PERFIS_ROTULOS E no ENUM do banco (schema.sql, guia item B).
-   ===================================================================== */
-
 const PERFIS = ['usuario', 'administrador'];
 
 /** Nome exibido de cada perfil nas telas. */

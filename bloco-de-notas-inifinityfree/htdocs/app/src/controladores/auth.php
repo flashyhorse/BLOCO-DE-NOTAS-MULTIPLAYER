@@ -1,11 +1,4 @@
 <?php
-/* =====================================================================
-   CONTROLADOR: AUTENTICAÇÃO  (RF-01, RF-02)
-   Controlador = recebe a requisição, chama o MODELO e escolhe a TELA.
-   Convenção de nomes: ctrl_<arquivo>_<ação>  (ligada na tabela de
-   rotas de public/index.php).
-   ===================================================================== */
-
 function ctrl_auth_entrar(): void
 {
     if (usuario_logado()) {

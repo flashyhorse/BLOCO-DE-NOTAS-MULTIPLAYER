@@ -1,11 +1,4 @@
 <?php
-/* =====================================================================
-   CONTROLADOR: NOTAS  (RF-03, RF-05, RF-06, RF-08, RF-09)
-   Cada função abaixo é uma "página" ou uma "ação" (POST).
-   As regras de negócio ficam em src/modelos/notas.php.
-   ===================================================================== */
-
-/** Lista + busca + filtro por tema. */
 function ctrl_notas_listar(): void
 {
     $busca   = get_str('busca');

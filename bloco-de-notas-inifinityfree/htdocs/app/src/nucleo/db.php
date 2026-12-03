@@ -1,25 +1,4 @@
 <?php
-/* =====================================================================
-   ACESSO AO BANCO (PDO + MySQL)
-   REGRA DE OURO: nunca coloque dados do usuário dentro do texto do SQL.
-   Use parâmetros nomeados (:nome) e passe os valores no array.
-   Isso impede SQL Injection.
-
-   Funções deste arquivo:
-     db()                       conexão única (abre na primeira chamada)
-     consultar($sql, $params)   várias linhas  -> array de arrays
-     consultar_um(...)          uma linha      -> array ou null
-     executar(...)              INSERT/UPDATE/DELETE -> nº de linhas afetadas
-     ultimo_id()                id gerado pelo último INSERT (AUTO_INCREMENT)
-     transacao($fn)             executa $fn dentro de uma transação
-                                (tudo grava, ou nada grava)
-
-   ATENÇÃO (prepared statements reais no MySQL): o mesmo parâmetro
-   nomeado NÃO pode aparecer duas vezes na mesma consulta. Se precisar
-   do mesmo valor duas vezes, use dois nomes (:b1 e :b2) e passe o valor
-   duas vezes.
-   ===================================================================== */
-
 function db(): PDO
 {
     static $pdo = null;
@@ -75,9 +54,6 @@ function ultimo_id(): int
  *
  * É assim que uma alteração em "notas" e a linha correspondente em
  * "historico_alteracoes" ficam sempre juntas (RN-05).
- *
- * Observação: o rollback só funciona em tabelas InnoDB (padrão dos
- * servidores atuais; veja banco/schema.sql).
  */
 function transacao(callable $fn)
 {

@@ -1,9 +1,4 @@
 <?php
-/* =====================================================================
-   CONTROLADOR: ADMINISTRAÇÃO  (RF-10)
-   Só o perfil 'administrador' chega aqui (a tabela de rotas exige).
-   ===================================================================== */
-
 function ctrl_admin_usuarios(): void
 {
     renderizar('admin/usuarios', ['usuarios' => usuarios_listar()]);

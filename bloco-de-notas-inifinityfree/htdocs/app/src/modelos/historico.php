@@ -1,29 +1,4 @@
 <?php
-/* =====================================================================
-   MODELO: HISTÓRICO  (RF-05, RF-06, RN-05)
-   (Antiga procedure MySQL: sp_restaurar_versao + consulta 10.7.)
-
-   COMO O HISTÓRICO É GRAVADO?
-   Não há triggers (hospedagens gratuitas e compartilhadas não os
-   permitem). Quem grava é historico_registrar(), chamada pelas funções
-   de notas.php DENTRO DA MESMA TRANSAÇÃO da alteração da nota:
-   se uma falhar, a outra é desfeita junto.
-
-   REGRA DE OURO (RN-05): este é o ÚNICO arquivo que escreve em
-   historico_alteracoes, e só faz INSERT. Nada atualiza nem apaga
-   linhas do histórico. Cada linha guarda a versão da nota ANTES da ação.
-
-   ADAPTAR: nova ação de histórico -> veja schema.sql, guia item D.
-   ===================================================================== */
-
-/**
- * Grava uma linha no histórico. Chame SEMPRE dentro de transacao(),
- * junto com a alteração da nota.
- *
- * $acao: 'criacao' | 'edicao' | 'exclusao' | 'restauracao'
- * $titulo_anterior / $conteudo_anterior: versão da nota ANTES da ação
- * (null na criação, que não tem versão anterior).
- */
 function historico_registrar(
     int $nota_id,
     int $uid,
@@ -56,12 +31,6 @@ function historico_listar(int $nota_id, int $uid): array
     );
 }
 
-/**
- * RF-06: devolve à nota o título/conteúdo guardados numa linha do
- * histórico (ou seja, o estado anterior àquela ação). Exige permissão de
- * edição. Gera uma nova linha 'restauracao' no histórico (nada é apagado).
- * Devolve o id da nota.
- */
 function historico_restaurar(int $uid, int $historico_id): int
 {
     // Só linhas que guardaram uma versão anterior (a de 'criacao' não guarda).

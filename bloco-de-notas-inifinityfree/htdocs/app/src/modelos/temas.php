@@ -1,10 +1,4 @@
 <?php
-/* =====================================================================
-   MODELO: TEMAS  (RF-08, RN-07, RN-08)
-   (Antiga procedure MySQL: sp_excluir_tema.)
-   ===================================================================== */
-
-/** Temas do usuário com a quantidade de notas ativas (não excluídas). */
 function temas_do_usuario(int $uid): array
 {
     return consultar(

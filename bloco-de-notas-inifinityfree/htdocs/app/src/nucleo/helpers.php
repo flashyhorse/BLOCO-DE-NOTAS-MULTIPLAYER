@@ -1,12 +1,4 @@
 <?php
-/* =====================================================================
-   FUNÇÕES AUXILIARES usadas em todo o projeto
-   Agrupadas em: saída segura, entrada, navegação, mensagens, CSRF,
-   login e telas.
-   ===================================================================== */
-
-/* ---------- Saída segura ---------- */
-
 /** Escapa texto para HTML (evita XSS). Use SEMPRE ao imprimir dados: <?= e($x) ?> */
 function e($valor): string
 {

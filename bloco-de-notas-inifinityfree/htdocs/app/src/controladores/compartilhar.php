@@ -1,9 +1,4 @@
 <?php
-/* =====================================================================
-   CONTROLADOR: COMPARTILHAMENTO  (RF-04)
-   Só o dono da nota pode usar estas ações (o modelo confere).
-   ===================================================================== */
-
 function ctrl_compartilhar_salvar(): void
 {
     $nota_id = post_int('nota_id');

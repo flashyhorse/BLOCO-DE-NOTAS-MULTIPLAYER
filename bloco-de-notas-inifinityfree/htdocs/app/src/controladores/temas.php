@@ -1,8 +1,4 @@
 <?php
-/* =====================================================================
-   CONTROLADOR: TEMAS  (RF-08)
-   ===================================================================== */
-
 function ctrl_temas_listar(): void
 {
     renderizar('temas/lista', ['temas' => temas_do_usuario(uid())]);

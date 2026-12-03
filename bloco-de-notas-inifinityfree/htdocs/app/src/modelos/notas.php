@@ -1,40 +1,9 @@
 <?php
-/* =====================================================================
-   MODELO: NOTAS  (RF-03, RF-08, RF-09, RN-03, RN-04, RN-06)
-   (Antigas procedures MySQL: sp_criar_nota, sp_editar_nota,
-    sp_excluir_nota + consultas 10.2, 10.3, 10.5 e 10.6.)
-
-   COMO O HISTÓRICO É GRAVADO?
-   Toda escrita em "notas" acontece dentro de transacao(...) e chama
-   historico_registrar() (modelos/historico.php) logo antes de alterar a
-   nota, guardando a versão ANTERIOR. Se qualquer passo falhar, a
-   transação inteira é desfeita: nota e histórico nunca ficam
-   dessincronizados. (Não há triggers: veja o schema.sql.)
-
-   COMO A PERMISSÃO É DECIDIDA?
-   Em um único lugar: a expressão SQL_PERMISSAO abaixo. Todas as consultas
-   de notas a reutilizam, então uma regra nova de acesso muda só aqui.
-
-   ADAPTAR: nova coluna em notas (ex.: cor) -> inclua em nota_criar(),
-   nota_editar() e nota_obter() (veja schema.sql, guia item A).
-   ===================================================================== */
-
-/**
- * RN-03/RN-04: pedaço de SQL que calcula a permissão de um usuário em uma
- * nota. Pressupõe os apelidos "n" (notas) e "c" (compartilhamentos) e:
- *     FROM notas n
- *     LEFT JOIN compartilhamentos c ON c.nota_id = n.id AND c.usuario_id = <usuário>
- * Resultado: 'dono' | 'edicao' | 'leitura' | NULL (sem acesso).
- * $param_dono é o NOME do parâmetro que carrega o id do usuário (sem os
- * dois-pontos). Use um nome diferente a cada uso na mesma consulta, pois o
- * MySQL não aceita o mesmo parâmetro nomeado duas vezes: u1, u2, u3...
- */
 function sql_permissao(string $param_dono): string
 {
     return "CASE WHEN n.dono_id = :{$param_dono} THEN 'dono' ELSE c.permissao END";
 }
 
-/** RN-04: 'dono' | 'edicao' | 'leitura' | null (sem acesso; nota inexistente ou excluída também dá null). */
 function nota_permissao(int $nota_id, int $uid): ?string
 {
     $r = consultar_um(
